@@ -84,6 +84,7 @@
       var logo = logos[i];
       if (logo.getAttribute('data-syncho-v2')) continue;
       logo.setAttribute('data-syncho-v2', '1');
+      logo.setAttribute('href', 'https://syncho.ai');
       logo.style.textDecoration = 'none';
       // same markup/sizes as the syncho.ai homepage header (styled in the CSS)
       logo.innerHTML =

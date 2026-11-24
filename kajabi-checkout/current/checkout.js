@@ -8,6 +8,7 @@ document.fonts.ready.then(function () {
   var logo = document.querySelector('.logo');
   if (logo && !logo.dataset.synchoDone) {
     logo.dataset.synchoDone = '1';
+    logo.setAttribute('href', 'https://syncho.ai');
     logo.style.textDecoration = 'none';
     logo.innerHTML =
       '<div style="display:flex;align-items:center;gap:10px;">' +
