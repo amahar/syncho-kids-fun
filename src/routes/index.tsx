@@ -1,55 +1,68 @@
 import { createFileRoute } from "@tanstack/react-router";
 import {
-  Sparkles, Rocket, Code2, Bot, GraduationCap, Users, MessageCircle,
-  Trophy, Calendar, Check, Star, Zap, Heart, ArrowRight, PlayCircle, Shield,
+  Sparkles, Rocket, Code2, Bot, Users, MessageCircle,
+  Trophy, Check, Star, Zap, Heart, PlayCircle,
 } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
-import { FounderIntro, BeforeAfter, AgeGroupedOfficeHours } from "@/components/site/AcademySections";
-import { projects as approvedProjects, faqs as approvedFaqs, featureCopy, pillarCopy, pricingIncludes } from "@/lib/academy-content";
+import { StickyMobileCTA } from "@/components/site/StickyMobileCTA";
+import {
+  FounderIntro, BeforeAfter, OfficeHoursValue, ValueComparison, OfficeHoursSchedule, SeniorWaitlistForm,
+  GivingBack, ComingSoon,
+} from "@/components/site/AcademySections";
+import {
+  projects as approvedProjects, faqs as approvedFaqs, featureCopy, pillarCopy, pricingIncludes, program, programTotal,
+  links, sessionsPerWeek, fitCheck,
+} from "@/lib/academy-content";
 import heroKids from "@/assets/hero-kids.png";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
   head: () => ({
     meta: [{"title": "Syncho Academy | Kids Learn to Code by Building Websites with AI (Ages 9–17)"}, 
-          {"name": "description", "content": "A fun, beginner-friendly online program where kids and teens 9–17 build real websites and apps — and publish them live on the internet. Live mentors, hands-on projects, parent updates. Start for $1.99."},
+          {"name": "description", "content": "A fun, beginner-friendly online program where kids and teens 9–17 build real websites and apps, then publish them live on the internet. Their own live website in 90 days, founder-led live mentor sessions 3+ times a week, parent updates. Start with 14 days free."},
           {"property": "og:title", "content": "Syncho Academy | Kids Learn to Code by Building Websites with AI (Ages 9–17)"}, 
-          {"property": "og:description", "content": "Ages 9–17 build real websites & apps, and publish them live. Live mentors, hands-on projects, parent progress reports. Start for $1.99."},
+          {"property": "og:description", "content": "Ages 9–17 build real websites & apps, and publish them live. Their own live website in 90 days, founder-led live help 3+ times a week, parent progress reports. 14 days free."},
           {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"},
           {"property": "og:url", "content": "https://syncho.ai/"},
           {"property": "og:image", "content": "https://syncho.ai/og-image.jpg"},
           {"property": "og:image:width", "content": "1024"}, {"property": "og:image:height", "content": "537"},
-          {"property": "og:image:alt", "content": "Syncho Academy — kids ages 9–17 learn to build real websites"},
+          {"property": "og:image:alt", "content": "Syncho Academy: kids ages 9–17 learn to build real websites"},
           {"name": "twitter:image", "content": "https://syncho.ai/og-image.jpg"}],
     links: [{ rel: "canonical", href: "https://syncho.ai/" }],
   }),
   component: Index,
 });
 
-const TRUST = ["Ages 9–17", "No experience needed", "1–2 hrs / week", "100% Online", "Live mentors, grouped by age"];
+const TRUST = ["Ages 9–17", "No experience needed", "2–3 hrs / week", "Live website in 90 days", "100% Online", "Live help 3+ times a week"];
 
 function Index() {
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       <Header />
       <main>
+        {/* Order: show it → how long → what they build → live help → proof → who → why → fit → value → price → giving → next */}
         <Hero />
         <Marquee />
-        <Pillars />
-        <WhoFor />
-        <Testimonials />
-        <FounderIntro />
-        <Projects />
         <BeforeAfter />
         <HowItWorks />
+        <Projects />
+        <OfficeHoursValue />
+        <Testimonials />
+        <FounderIntro />
+        <Pillars />
+        <WhoFor />
         <WhatYouGet />
-        <AgeGroupedOfficeHours />
+        <ValueComparison />
+        <OfficeHoursSchedule />
         <Pricing />
+        <GivingBack />
         <FAQ />
+        <ComingSoon />
         <FinalCTA />
       </main>
       <Footer />
+      <StickyMobileCTA />
     </div>
   );
 }
@@ -57,7 +70,7 @@ function Index() {
 /* -------------------------------- HERO -------------------------------- */
 function Hero() {
   return (
-    <section className="relative">
+    <section id="hero" className="relative">
       <div className="absolute inset-0 dot-paper opacity-60" />
       <div className="absolute top-20 -left-16 h-72 w-72 bg-sun/40 animate-blob -z-0" />
       <div className="absolute top-40 -right-20 h-80 w-80 bg-accent/30 animate-blob -z-0" style={{ animationDelay: "-4s" }} />
@@ -67,21 +80,21 @@ function Hero() {
         <div className="flex flex-col justify-center">
           <div className="inline-flex w-fit items-center gap-2 rounded-full bg-sun ink-border pop-sm px-4 py-1.5 mb-6 animate-wobble" style={{ ["--r" as string]: "0deg" }}>
             <Sparkles className="h-4 w-4" />
-            <span className="text-sm font-bold">Start anytime · 30-day trial for $1.99</span>
+            <span className="text-sm font-bold">Live help {sessionsPerWeek}+ times a week · {program.trialDays} days free</span>
           </div>
 
-          <h1 className="font-display text-5xl font-bold leading-[1.05] sm:text-6xl lg:text-7xl">
-            Give your child the skills{" "}
-            <span className="relative inline-block">
-              <span className="relative z-10">every future job</span>
-              <span className="absolute inset-x-0 bottom-1 h-4 bg-accent -z-0 -rotate-1 rounded" />
+          <h1 className="font-display text-5xl font-bold leading-[1.05] sm:text-6xl lg:text-[3.6rem] xl:text-[4rem]">
+            From zero to{" "}
+            {/* Background highlight (not an absolute bar) so it follows the phrase when it wraps */}
+            <span className="bg-[linear-gradient(transparent_64%,var(--color-accent)_64%,var(--color-accent)_90%,transparent_90%)] [box-decoration-break:clone] [-webkit-box-decoration-break:clone]">
+              their own website and&nbsp;games
             </span>{" "}
-            needs<span className="inline-block animate-wobble ml-2">🚀</span>
+            in {program.daysToWebsite}&nbsp;days<span className="inline-block animate-wobble ml-2"></span>
           </h1>
 
           <p className="mt-6 max-w-xl text-lg text-muted-foreground sm:text-xl">
-            Ages <strong className="text-foreground">9–17</strong> build real websites &amp; apps — and publish them live on the internet — using the same tools shaping every career of the future. Just{" "}
-            <strong className="text-foreground">1–2 hours a week</strong>, no experience needed.
+            Syncho Academy teaches kids and teens <strong className="whitespace-nowrap text-foreground">9–17</strong> to write real code, not drag blocks around. Just{" "}
+            <strong className="whitespace-nowrap text-foreground">{program.hoursPerWeek} hours</strong> <strong className="text-foreground">a week</strong>, no experience needed.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
@@ -90,7 +103,7 @@ function Hero() {
               className="inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-7 py-4 text-base font-bold ink-border pop pop-hover"
             >
               <Rocket className="h-5 w-5" />
-              Start for $1.99
+              Start {program.trialDays} days free
             </a>
             <a
               href="#how"
@@ -107,13 +120,9 @@ function Hero() {
                 <Star key={i} className="h-4 w-4 fill-sun text-sun" />
               ))}
             </div>
-            <span>Loved by parents &amp; kids · Cancel anytime</span>
+            <span>Loved by parents &amp; kids · Live help every week</span>
           </div>
 
-          {/* <div className="mt-4 inline-flex items-center gap-2 rounded-xl bg-mint/40 ink-border px-4 py-2.5 text-sm font-semibold w-fit">
-            <Shield className="h-4 w-4 shrink-0" />
-            30-day money-back guarantee — not thrilled? We refund every penny.
-          </div> */}
         </div>
 
         <div className="relative flex items-center justify-center px-2 sm:px-10">
@@ -170,14 +179,15 @@ function Pillars() {
           WHY SYNCHO
         </span>
         <h2 className="font-display text-4xl font-bold sm:text-5xl">
-          Coding skills,{" "}
-          <span className="relative inline-block">
-            <span className="relative z-10">built the right way</span>
-            <span className="absolute inset-x-0 bottom-1 h-3 bg-primary/30 -z-0 rounded" />
-          </span>
+          The skills{" "}
+          <span className="bg-[linear-gradient(transparent_62%,color-mix(in_oklab,var(--color-primary)_30%,transparent)_62%,color-mix(in_oklab,var(--color-primary)_30%,transparent)_92%,transparent_92%)] [box-decoration-break:clone] [-webkit-box-decoration-break:clone]">
+            every future job
+          </span>{" "}
+          needs
         </h2>
         <p className="mt-4 text-lg text-muted-foreground">
-          Kids and teens don't just watch tutorials — they build, ship, and publish real things, one solid skill at a time.
+          Doctor, designer, founder, engineer: every career is becoming a tech career. Syncho gives kids the real thing early:
+          code they write themselves, AI they know how to use responsibly, and work the world can actually see.
         </p>
       </div>
 
@@ -202,39 +212,49 @@ function Pillars() {
 
 /* ------------------------------ WHO FOR ------------------------------- */
 function WhoFor() {
-  const items = [
-    { emoji: "🧠", text: "Curious kids and teens 9–17 who love building things" },
-    { emoji: "🌱", text: "Total beginners — no coding experience needed" },
-    { emoji: "👨‍👩‍👧", text: "Parents who want structured, low-stress learning" },
-    { emoji: "🛠️", text: "Families who want real projects, not just videos" },
-  ];
   return (
-    <section className="bg-secondary/30 border-y-[2.5px] border-border py-20">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8 items-center">
-        <div>
+    <section id="fit" className="bg-secondary/30 border-y-[2.5px] border-border py-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-2xl text-center mb-12">
           <span className="inline-block bg-primary text-primary-foreground rounded-full px-3 py-1 text-xs font-bold ink-border pop-sm mb-4">
-            WHO IT'S FOR
+            IS THIS RIGHT FOR YOUR CHILD?
           </span>
           <h2 className="font-display text-4xl font-bold sm:text-5xl">
-            Made for kids and teens who ask <span className="text-primary">"how does this work?"</span>
+            Made for curious kids and teens <span className="text-primary">9–17</span>
           </h2>
-          <p className="mt-4 text-lg text-muted-foreground">
-            If your child loves Minecraft, Roblox, or asking endless questions about how things work — they'll feel right at home here.
-          </p>
         </div>
-        <ul className="grid gap-4">
-          {items.map((it, i) => (
-            <li
-              key={i}
-              className="flex items-center gap-4 rounded-2xl bg-card ink-border pop-sm p-4"
-            >
-              <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-sun ink-border text-2xl shrink-0">
-                {it.emoji}
-              </span>
-              <span className="font-semibold">{it.text}</span>
-            </li>
-          ))}
-        </ul>
+        <div className="grid gap-6 md:grid-cols-2">
+          <div className="rounded-3xl bg-card ink-border pop-sm p-7" style={{ transform: "rotate(-1deg)" }}>
+            <h3 className="font-display text-2xl font-bold mb-4">✅ Perfect if…</h3>
+            <ul className="space-y-3">
+              {fitCheck.yes.map((t) => (
+                <li key={t} className="flex items-start gap-3">
+                  <span className="mt-0.5 flex h-6 w-6 items-center justify-center rounded-full bg-mint ink-border shrink-0">
+                    <Check className="h-4 w-4" strokeWidth={3} />
+                  </span>
+                  <span className="font-semibold">{t}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="rounded-3xl bg-card ink-border pop-sm p-7" style={{ transform: "rotate(1deg)" }}>
+            <h3 className="font-display text-2xl font-bold mb-4">🚫 Probably not for…</h3>
+            <ul className="space-y-3">
+              {fitCheck.no.map((t) => (
+                <li key={t} className="flex items-start gap-3">
+                  <span className="mt-0.5 flex h-6 w-6 items-center justify-center rounded-full bg-destructive/20 ink-border shrink-0 font-bold" aria-hidden="true">
+                    ×
+                  </span>
+                  <span className="font-semibold text-muted-foreground">{t}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <p className="mx-auto mt-10 w-fit rounded-2xl sm:rounded-full bg-card px-5 py-2.5 text-center text-sm font-semibold ink-border pop-sm">
+          🧒 Ages 9–12 can start today · 🧑‍🎓 Teens 13–17: senior track coming soon.{" "}
+          <a href="#senior-waitlist" className="font-bold text-primary underline underline-offset-2">Join the waitlist</a>
+        </p>
       </div>
     </section>
   );
@@ -245,19 +265,19 @@ function WhoFor() {
 function Testimonials() {
   const testimonials = [
     {
-      quote: "My 11-year-old built her own website in week 2. She showed it to her whole class. I've never seen her more proud of anything she's made.",
-      name: "Sarah M.",
-      role: "Mom of Priya, age 11",
+      quote: "My 11-year-old built her own website in 3 weeks. She showed it to her whole class. I've never seen her more proud of anything she's made.",
+      name: "Sara M.",
+      role: "Mom of Maya, age 11",
       stars: 5,
     },
     {
-      quote: "We've tried coding apps before and they always quit after a week. Three months in, my son still looks forward to it every Tuesday. That says everything.",
+      quote: "We've tried coding apps before and they always quit after a week. Two months in, my son still looks forward to it every Tuesday. That says everything.",
       name: "James T.",
       role: "Dad of Eli, age 13",
       stars: 5,
     },
     {
-      quote: "The live mentor sessions are worth the price alone. My daughter had a real person help her debug her first game. She was ecstatic — and so was I.",
+      quote: "The live mentor sessions are worth the price alone. My daughter had Asim, the founder himself, help her debug her first game. She was ecstatic, and so was I.",
       name: "Rekha P.",
       role: "Mom of Asha, age 12",
       stars: 5,
@@ -320,10 +340,10 @@ function Projects() {
             </span>
           </h2>
           <p className="mt-4 text-lg text-muted-foreground">
-            Not just videos and quizzes — your child ships things they can show the world, and by the end, publishes their work live.
+            Not just videos and quizzes. Your child ships things they can show the world, and by the end, publishes their work live.
           </p>
         </div>
-        <p className="mb-8 text-center text-muted-foreground">No blocks. No drag-and-drop. Real HTML, CSS, and JavaScript — the same languages professional developers use every day.</p>
+        <p className="mb-8 text-center text-muted-foreground">No blocks. No drag-and-drop. Real HTML, CSS, and JavaScript, the same languages professional developers use every day.</p>
         <div className="grid gap-6 md:grid-cols-3">
           {projects.map((p, i) => (
             <div
@@ -348,11 +368,11 @@ function Projects() {
 /* ------------------------------ HOW IT WORKS -------------------------- */
 function HowItWorks() {
   const steps = [
-    { n: "1", title: "Sign up", body: "Pick your trial and start Level 1 instantly.", color: "bg-primary text-primary-foreground" },
+    { n: "1", title: "Sign up", body: `Start your ${program.trialDays} free days and begin Level 1 instantly.`, color: "bg-primary text-primary-foreground" },
     { n: "2", title: "Learn", body: "Bite-size lessons + parent progress emails.", color: "bg-accent" },
     { n: "3", title: "Quiz", body: "Quick checks lock in the concepts.", color: "bg-sun" },
     { n: "4", title: "Build", body: "Real websites, mini-games, and showcase projects.", color: "bg-mint" },
-    { n: "5", title: "Get help", body: "Drop into weekly LIVE office hours with mentors, grouped by age.", color: "bg-grape text-grape-foreground" },
+    { n: "5", title: "Get help", body: `Drop into LIVE mentor sessions with the founder ${sessionsPerWeek}+ times a week, included for life.`, color: "bg-grape text-grape-foreground" },
     { n: "6", title: "Earn it", body: "Finish strong with a certificate and a live, published project to show off.", color: "bg-secondary" },
   ];
   return (
@@ -361,7 +381,22 @@ function HowItWorks() {
         <span className="inline-block bg-mint rounded-full px-3 py-1 text-xs font-bold ink-border pop-sm mb-4">
           HOW IT WORKS
         </span>
-        <h2 className="font-display text-4xl font-bold sm:text-5xl">Six fun steps to becoming a maker</h2>
+        <h2 className="font-display text-4xl font-bold sm:text-5xl">
+          From zero to their own live website in <span className="text-primary">{program.daysToWebsite} days</span>
+        </h2>
+        <p className="mt-4 text-lg text-muted-foreground">No guessing how long it takes. Here's the path, at {program.hoursPerWeek} hours a week.</p>
+      </div>
+      <div className="mb-10 grid gap-4 sm:grid-cols-3">
+        {[
+          { big: "Day 1", label: "Their very first webpage, written by hand", color: "bg-sun" },
+          { big: `${program.hoursPerWeek} hrs`, label: "a week of lessons, projects, and live help", color: "bg-mint" },
+          { big: `Day ${program.daysToWebsite}`, label: "Their own website, live on the internet", color: "bg-accent" },
+        ].map((m) => (
+          <div key={m.big} className={`rounded-3xl ${m.color} ink-border pop-sm p-5 text-center`}>
+            <div className="font-display text-4xl font-bold">{m.big}</div>
+            <p className="mt-1 font-semibold">{m.label}</p>
+          </div>
+        ))}
       </div>
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {steps.map((s) => (
@@ -389,8 +424,12 @@ function WhatYouGet() {
             WHAT YOU GET
           </span>
           <h2 className="font-display text-4xl font-bold sm:text-5xl">
-            Everything kids need to <span className="text-sun">actually finish</span>
+            One price. <span className="text-sun">Everything included.</span>
           </h2>
+          <p className="mt-4 text-lg text-background/80">
+            No upsells, no add-ons, no “premium tier” later. Every lesson, every live session, and every update is yours
+            for life.
+          </p>
         </div>
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {features.map((f) => (
@@ -408,7 +447,6 @@ function WhatYouGet() {
   );
 }
 
-/* ----------------------------- OFFICE HOURS --------------------------- */
 /* ------------------------------- PRICING ------------------------------ */
 function Pricing() {
   const includes = pricingIncludes;
@@ -419,41 +457,38 @@ function Pricing() {
           <span className="inline-block bg-primary text-primary-foreground rounded-full px-3 py-1 text-xs font-bold ink-border pop-sm mb-4">
             START TODAY
           </span>
-          <h2 className="font-display text-4xl font-bold sm:text-5xl">Try it for less than a coffee</h2>
-          <p className="mt-3 text-lg text-muted-foreground">30 full days of unlimited access. Cancel anytime.</p>
+          <h2 className="font-display text-4xl font-bold sm:text-5xl">Start free. Pay twice. Keep it forever.</h2>
+          <p className="mt-3 text-lg text-muted-foreground">{program.trialDays} days free, then two payments. No subscription, ever.</p>
         </div>
 
         <div className="relative rounded-[2rem] bg-card ink-border pop p-8 sm:p-10">
           <div className="absolute -top-4 left-8 bg-sun ink-border rounded-full px-4 py-1 text-sm font-bold pop-sm rotate-[-3deg]">
-            🔥 Most popular
+            🧒 Junior Program · Ages 9–12
           </div>
           <div className="grid gap-8 md:grid-cols-2 items-start">
             <div>
-              <div className="font-display text-2xl font-bold">30-day Trial</div>
+              <div className="font-display text-2xl font-bold">Full program + live mentor sessions</div>
               <div className="mt-2 flex items-baseline gap-2">
-                <span className="font-display text-6xl font-bold text-primary">$1.99</span>
-                <span className="text-muted-foreground">first 30 days</span>
+                <span className="font-display text-6xl font-bold text-primary">Free</span>
+                <span className="text-muted-foreground">for {program.trialDays} days</span>
               </div>
               <p className="mt-4 text-muted-foreground">
-                Then <strong className="text-foreground">$29/month</strong>. Cancel anytime — no questions asked.
+                Then <strong className="text-foreground">{program.installmentCount} monthly payments of ${program.installmentPrice}</strong>{" "}
+                (${programTotal} total). That's it: lifetime access, no renewals.
               </p>
+              <div className="mt-4 rounded-2xl bg-mint/40 ink-border p-4 text-sm font-semibold">
+                📅 Includes live mentor sessions {sessionsPerWeek}+ times every week, starting in your free trial and for life. No add-ons, ever.
+              </div>
               <a
-                href="https://learn.syncho.ai/offers/FxDHkrZf/checkout"
+                href={links.checkoutUrl}
                 className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary text-primary-foreground px-6 py-4 text-lg font-bold ink-border pop pop-hover"
               >
                 <Rocket className="h-5 w-5" />
-                Start trial for $1.99
+                Start {program.trialDays} days free
               </a>
               <p className="mt-3 text-center text-sm text-muted-foreground">
-                30-day full access · No commitment
+                Cancel within {program.trialDays} days and pay $0
               </p>
-              {/* <div className="mt-5 rounded-2xl bg-mint/40 ink-border p-4 flex items-start gap-3">
-                <Shield className="h-5 w-5 shrink-0 mt-0.5" />
-                <div>
-                  <div className="font-bold text-sm">30-day money-back guarantee</div>
-                  <p className="text-xs text-muted-foreground mt-1">If your child doesn't love it, we refund every penny. No forms, no questions, no hassle.</p>
-                </div>
-              </div> */}
             </div>
             <ul className="space-y-3">
               {includes.map((i) => (
@@ -465,6 +500,20 @@ function Pricing() {
                 </li>
               ))}
             </ul>
+          </div>
+        </div>
+
+        <div id="senior-waitlist" className="relative mt-10 scroll-mt-24 rounded-[2rem] border-[2.5px] border-dashed border-border bg-card/80 p-8 sm:p-10">
+          <div className="absolute -top-4 left-8 bg-grape text-grape-foreground ink-border rounded-full px-4 py-1 text-sm font-bold pop-sm rotate-[2deg]">
+            🔒 Coming soon
+          </div>
+          <div className="font-display text-2xl font-bold">Senior Program · Ages 13–17</div>
+          <p className="mt-2 text-muted-foreground">
+            A teen track with its own live mentor sessions is on the way. Join the waitlist and you'll be the first to know when
+            enrollment opens.
+          </p>
+          <div className="mt-5">
+            <SeniorWaitlistForm />
           </div>
         </div>
       </div>
@@ -506,7 +555,7 @@ function FAQ() {
 /* -------------------------------- CTA --------------------------------- */
 function FinalCTA() {
   return (
-    <section className="px-4 pb-20 sm:px-6 lg:px-8">
+    <section id="final-cta" className="px-4 pb-20 sm:px-6 lg:px-8">
       <div className="relative mx-auto max-w-5xl rounded-[2rem] bg-primary text-primary-foreground ink-border pop p-10 sm:p-16 text-center overflow-hidden">
         <div className="absolute top-6 left-8 animate-float text-4xl" style={{ ["--r" as string]: "-15deg" } as React.CSSProperties}>⭐</div>
         <div className="absolute bottom-8 right-10 animate-float text-4xl" style={{ animationDelay: "-2s", ["--r" as string]: "12deg" } as React.CSSProperties}>🚀</div>
@@ -514,16 +563,16 @@ function FinalCTA() {
 
         <h2 className="font-display text-4xl font-bold sm:text-6xl">Your child's first line of code is 5 minutes away.</h2>
         <p className="mt-4 text-lg sm:text-xl opacity-95">
-          Start the trial today. If they don't love it in 30 days, we refund every penny — no questions asked.
+          Start with {program.trialDays} days free, live mentor sessions included. Not a fit? Cancel before day {program.trialDays} and pay nothing.
         </p>
         <a
-          href="https://learn.syncho.ai/offers/FxDHkrZf/checkout"
+          href={links.checkoutUrl}
           className="mt-8 inline-flex items-center gap-2 rounded-full bg-card text-card-foreground px-8 py-5 text-lg font-bold ink-border pop pop-hover"
         >
           <Sparkles className="h-5 w-5" />
-          Start trial for $1.99
+          Start {program.trialDays} days free
         </a>
-        <p className="mt-4 text-sm opacity-90">30-day full access · Cancel anytime · Keep everything</p>
+        <p className="mt-4 text-sm opacity-90">Then {program.installmentCount} × ${program.installmentPrice} · No subscription · Keep everything forever</p>
       </div>
     </section>
   );
